@@ -147,6 +147,12 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }, [lang]);
 
+  useEffect(() => {
+    const onToggle = () => setLangState((cur) => (cur === 'ar' ? 'en' : 'ar'));
+    window.addEventListener('asr-toggle-lang', onToggle);
+    return () => window.removeEventListener('asr-toggle-lang', onToggle);
+  }, []);
+
   const t = (k: string) => {
     const e = DICT[k];
     if (!e) return k;
