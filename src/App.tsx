@@ -7,23 +7,23 @@ import WeeklyPlanner from '@/pages/WeeklyPlanner';
 import FocusPomodoro from '@/pages/FocusPomodoro';
 import BioLab from '@/pages/BioLab';
 import AiHub from '@/pages/AiHub';
-import EraFeed from '@/pages/EraFeed';
-import Vault from '@/pages/Vault';
+import Home from '@/pages/Home';
+import MyProfile from '@/pages/MyProfile';
 
-type Tab = 'planner' | 'ai' | 'focus' | 'community' | 'vault';
+type Tab = 'home' | 'ai' | 'planner' | 'focus' | 'profile';
 
 const TABS: { key: Tab; dict: string; icon: string }[] = [
-  { key: 'planner', dict: 'tabPlanner', icon: '📅' },
+  { key: 'home', dict: 'tabHome', icon: '🏠' },
   { key: 'ai', dict: 'tabAi', icon: '💬' },
+  { key: 'planner', dict: 'tabPlanner', icon: '📅' },
   { key: 'focus', dict: 'tabFocus', icon: '⏳' },
-  { key: 'community', dict: 'tabCommunity', icon: '⚡' },
-  { key: 'vault', dict: 'tabVault', icon: '🏆' },
+  { key: 'profile', dict: 'tabMyProfile', icon: '👤' },
 ];
 
 function Shell() {
   const { t } = useI18n();
   const { theme, toggle } = useTheme();
-  const [tab, setTab] = useState<Tab>('planner');
+  const [tab, setTab] = useState<Tab>('home');
   const [data, setDataState] = useState<AppData>(() => loadData());
 
   const setData = (d: AppData) => {
@@ -69,16 +69,16 @@ function Shell() {
       </header>
 
       <main className="max-w-3xl mx-auto px-4 pt-4 pb-24 relative">
-        {tab === 'planner' && <WeeklyPlanner data={data} setData={setData} />}
+        {tab === 'home' && <Home onCloneTask={addTask} />}
         {tab === 'ai' && <AiHub onAddTask={addTask} />}
+        {tab === 'planner' && <WeeklyPlanner data={data} setData={setData} />}
         {tab === 'focus' && (
-          <div>
+          <div className="accent-amber">
             <FocusPomodoro />
             <BioLab />
           </div>
         )}
-        {tab === 'community' && <EraFeed onCloneTask={addTask} />}
-        {tab === 'vault' && <Vault />}
+        {tab === 'profile' && <MyProfile />}
       </main>
 
       <nav className="fixed bottom-0 inset-x-0 z-30 border-t border-[var(--line)] backdrop-blur" style={{ background: 'var(--bg)' }}>

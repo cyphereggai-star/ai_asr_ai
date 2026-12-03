@@ -128,6 +128,25 @@ export const DICT: Record<string, Entry> = {
   starter1: { en: 'Plan tomorrow in 10 minutes', ar: 'خطّط للغد في ١٠ دقائق' },
   starter2: { en: 'One deep-work session (25 min)', ar: 'جلسة عمل عميق واحدة (٢٥ دقيقة)' },
   starter3: { en: 'Move your body for 20 minutes', ar: 'حرّك جسمك ٢٠ دقيقة' },
+
+  tabHome: { en: 'Home', ar: 'الرئيسية' },
+  tabMyProfile: { en: 'My Profile', ar: 'صفحتي' },
+  comment: { en: 'Comment', ar: 'تعليق' },
+  addComment: { en: 'Write a comment…', ar: 'اكتب تعليقًا…' },
+  share: { en: 'Share', ar: 'مشاركة' },
+  shared: { en: 'Shared & copied', ar: 'تمت المشاركة والنسخ' },
+  save: { en: 'Save', ar: 'حفظ' },
+  savedItems: { en: 'Saved', ar: 'محفوظ' },
+  avatar: { en: 'Avatar', ar: 'الصورة الشخصية' },
+  cover: { en: 'Cover banner', ar: 'صورة الغلاف' },
+  bio: { en: 'Bio', ar: 'نبذة' },
+  bioPlaceholder: { en: 'One line about you…', ar: 'سطر واحد عنك…' },
+  whatsOnMind: { en: "What's on your mind?", ar: 'بم تفكر اليوم؟' },
+  editProfile: { en: 'Save profile', ar: 'حفظ الملف' },
+  profileSaved: { en: 'Profile saved', ar: 'تم حفظ الملف' },
+  myTimeline: { en: 'My timeline', ar: 'جدول منشوراتي' },
+  emptyTimeline: { en: 'Nothing published yet — share your first build.', ar: 'لا شيء منشور بعد — شارك أول بناء لك.' },
+  like: { en: 'Like', ar: 'إعجاب' },
 };
 
 type I18nCtx = { lang: Lang; setLang: (l: Lang) => void; t: (k: string) => string; dir: 'ltr' | 'rtl' };

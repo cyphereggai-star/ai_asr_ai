@@ -12,6 +12,9 @@ export type SocialPost = {
   video_url: string | null;
   tag: PostTag;
   inspires: string[]; // reactor ids
+  comments: { author: string; text: string; at: string }[];
+  saves: string[]; // saver ids
+  shares: number;
   created_at: string;
 };
 
@@ -22,7 +25,7 @@ export type SocialStore = {
 
 const KEY = 'asr-social-v1';
 
-const SEED_POSTS: Omit<SocialPost, 'id' | 'created_at' | 'inspires'>[] = [
+const SEED_POSTS: Omit<SocialPost, 'id' | 'created_at' | 'inspires' | 'comments' | 'saves' | 'shares'>[] = [
   {
     author_id: 'seed-1',
     author_name: 'Yusuf',
@@ -70,7 +73,10 @@ export function loadSocial(): SocialStore {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<SocialStore>;
-      return { posts: parsed.posts || [], follows: parsed.follows || [] };
+      return {
+        posts: (parsed.posts || []).map((p) => ({ ...p, comments: p.comments || [], saves: p.saves || [], shares: p.shares || 0 })),
+        follows: parsed.follows || [],
+      };
     }
   } catch {
     /* fallthrough to seed */
@@ -81,6 +87,9 @@ export function loadSocial(): SocialStore {
       ...p,
       id: `seed-${i + 1}`,
       inspires: [],
+      comments: [],
+      saves: [],
+      shares: 0,
       created_at: new Date(now - (i + 1) * 3600_000).toISOString(),
     })),
     follows: [],

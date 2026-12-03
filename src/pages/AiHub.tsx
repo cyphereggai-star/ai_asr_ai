@@ -66,7 +66,7 @@ export default function AiHub({ onAddTask }: { onAddTask: (title: string) => voi
       ]);
       setBusy(false);
       return;
-    }
+    } // general questions flow straight to the live AI below
 
     const history: ChatTurn[] = msgs.slice(-6).map((m) => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text }));
     const { text, online: wasOnline } = await askAI(v || t('attach'), lang, history, { name: me.name, goal: me.goal });
@@ -125,7 +125,7 @@ export default function AiHub({ onAddTask }: { onAddTask: (title: string) => voi
   };
 
   return (
-    <div className="relative">
+    <div className="relative accent-cyan">
       <Ambient />
       <div className="relative z-10">
         <div className="flex items-center justify-between">
