@@ -42,7 +42,7 @@ export default function FocusPomodoro() {
             saveData(next);
             return next;
           });
-          smartNudge('AL-ASR AI', t('done') + ' — ' + t('deepWork'));
+          smartNudge('WEXAPEX', t('done') + ' — ' + t('deepWork'));
           return 0;
         }
         if (s % 60 === 0) tick();

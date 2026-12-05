@@ -3,7 +3,7 @@ import type { Lang } from './i18n';
 
 export type ChatTurn = { role: 'system' | 'user' | 'assistant'; content: string };
 
-const ENDPOINT = 'https://text.pollinations.ai/';
+const ENDPOINT = 'https://text.pollinations.ai/openai';
 
 // Free zero-key generative endpoint; instant local fallback on any failure.
 export async function askAI(
@@ -14,8 +14,8 @@ export async function askAI(
 ): Promise<{ text: string; online: boolean }> {
   const system =
     lang === 'ar'
-      ? `أنت "العصر AI"، مساعد إنتاجية ودراسة صارم وبنّاء. اسم المستخدم ${profile.name || 'صديق'}${profile.goal ? ` وهدفه: ${profile.goal}` : ''}. أجب بإيجاز ووضوح بخطوات قابلة للتنفيذ، واربط الإجابة بقيمة الوقت.`
-      : `You are "AL-ASR AI", a strict, constructive productivity & study assistant. The user is ${profile.name || 'a builder'}${profile.goal ? ` with the goal: ${profile.goal}` : ''}. Answer briefly with actionable steps, always tied to the value of time.`;
+      ? `أنت مساعد WEXAPEX المركزي. اسم المستخدم ${profile.name || 'صديق'}${profile.goal ? ` وهدفه: ${profile.goal}` : ''}. أجب بعمق ووضوح وبأكثر من ١٠٠ كلمة عند الحاجة، وتحدث عن المعرفة والكتابة والبرمجة والعلوم والدراسة وأي سؤال مفتوح.`
+      : `You are the WEXAPEX central assistant. The user is ${profile.name || 'a builder'}${profile.goal ? ` with the goal: ${profile.goal}` : ''}. Answer open-ended questions deeply, with 100+ words when useful, covering general knowledge, writing, coding, science and study.`;
 
   try {
     const controller = new AbortController();

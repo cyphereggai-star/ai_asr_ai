@@ -38,7 +38,7 @@ export default function Entry({ onEnter }: { onEnter: () => void }) {
         {t('langLabel')}
       </button>
       <div className="relative z-10 w-full max-w-md px-6 text-center">
-        <img src="/logo.png" alt="AL-ASR AI" className="w-12 h-12 object-contain mx-auto" />
+        <img src="/logo.png" alt="WEXAPEX" className="w-12 h-12 object-contain mx-auto" />
         <h1 className="mt-3 text-3xl font-bold tracking-wide">{t('appName')}</h1>
         <p className="text-soft mt-1 text-sm">{t('tagline')}</p>
         <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-3 py-1 text-[11px] accent-text">

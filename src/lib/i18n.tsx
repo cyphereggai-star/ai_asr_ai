@@ -199,7 +199,28 @@ export const DICT: Record<string, Entry> = {
   expenses: { en: 'Expenses', ar: 'المصروفات' },
   noExpenses: { en: 'No expenses yet.', ar: 'لا مصروفات بعد.' },
   healthScore: { en: 'Health score', ar: 'درجة الصحة' },
-  nutritionHint: { en: 'Log meals with the Core to keep your day balanced.', ar: 'سجّل وجباتك عبر المركز للحفاظ على توازن يومك.' }
+  nutritionHint: { en: 'Log meals with the Core to keep your day balanced.', ar: 'سجّل وجباتك عبر المركز للحفاظ على توازن يومك.' },
+  aiOnline: { en: 'Live AI — connected', ar: 'ذكاء حي — متصل' },
+  aiOffline: { en: 'Offline mode — smart local answers', ar: 'وضع دون اتصال — إجابات محلية ذكية' },
+  notebookToggle: { en: 'Notebook', ar: 'المفكرة' },
+  chatMode: { en: 'Core chat', ar: 'دردشة المركز' },
+  addTaskAi: { en: 'Add to My Tasks', ar: 'أضف إلى مهامي' },
+  addedToTasks: { en: 'Added to tasks', ar: 'أُضيفت إلى المهام' },
+  deletePost: { en: 'Delete post', ar: 'حذف المنشور' },
+  following: { en: 'following', ar: 'يتابع' },
+  followers: { en: 'followers', ar: 'متابعون' },
+  posts: { en: 'posts', ar: 'منشورات' },
+  editProfileBtn: { en: 'Edit profile', ar: 'تعديل الملف الشخصي' },
+  shareProfile: { en: 'Share profile', ar: 'مشاركة الملف' },
+  shareProfileDone: { en: 'Profile link copied', ar: 'تم نسخ رابط الملف' },
+  filterAll: { en: 'All', ar: 'الكل' },
+  filterPlans: { en: 'Plans', ar: 'الخطط' },
+  filterVideos: { en: 'Videos', ar: 'الفيديو' },
+  filterSaved: { en: 'Saved', ar: 'المحفوظات' },
+  stealthToggle: { en: 'Stealth blur (Alt+B)', ar: 'تمويه سري (Alt+B)' },
+  stealthOnHint: { en: 'Screen privacy blur enabled', ar: 'تم تفعيل تمويه الشاشة' },
+  routedToday: { en: 'Routed today', ar: 'التوجيهات اليوم' },
+  corePlaceholder: { en: 'Task, expense, sleep log, or any question…', ar: 'مهمة، مصروف، سجل نوم، أو أي سؤال…' }
 };
 
 type I18nCtx = { lang: Lang; setLang: (l: Lang) => void; t: (k: string) => string; dir: 'ltr' | 'rtl' };

@@ -45,7 +45,7 @@ export function textToPng(title: string, lines: string[]): Promise<Blob | null> 
   });
   ctx.fillStyle = 'rgba(134,239,172,0.6)';
   ctx.font = '14px system-ui, sans-serif';
-  ctx.fillText('AL-ASR AI', w - 110, h - 30);
+  ctx.fillText('WEXAPEX', w - 110, h - 30);
   return new Promise((res) => canvas.toBlob((b) => res(b), 'image/png'));
 }
 

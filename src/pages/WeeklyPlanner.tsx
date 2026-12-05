@@ -45,7 +45,7 @@ export default function WeeklyPlanner({ data, setData }: { data: AppData; setDat
     setData(next);
     saveData(next);
     setTitle('');
-    smartNudge('AL-ASR AI', (lang === 'ar' ? 'مهمة جديدة: ' : 'New task: ') + v);
+    smartNudge('WEXAPEX', (lang === 'ar' ? 'مهمة جديدة: ' : 'New task: ') + v);
   };
 
   const toggle = (id: string) => {

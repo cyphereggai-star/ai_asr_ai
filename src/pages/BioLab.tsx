@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { BedDouble, Dumbbell, GlassWater } from 'lucide-react';
 import { useI18n, toArDigits } from '@/lib/i18n';
 import { loadData, saveData, todayISO, type AppData } from '@/lib/planner';
 import { Card } from '@/components/ui';
@@ -47,7 +48,7 @@ export default function BioLab() {
       <div className="mt-3 space-y-3">
         <div>
           <div className="flex justify-between text-xs mb-1">
-            <span>💧 {t('water')}</span>
+            <span className="flex items-center gap-1"><GlassWater size={14} />{t('water')}</span>
             <span className="text-soft">{num(bio.water)} / 8</span>
           </div>
           <div className="flex gap-1.5">
@@ -65,7 +66,7 @@ export default function BioLab() {
         </div>
         <div>
           <div className="flex justify-between text-xs mb-1">
-            <span>🏃 {t('movement')}</span>
+            <span className="flex items-center gap-1"><Dumbbell size={14} />{t('movement')}</span>
             <span className="text-soft">{num(bio.movement)} / 30</span>
           </div>
           <input
@@ -80,7 +81,7 @@ export default function BioLab() {
         </div>
         <div>
           <div className="flex justify-between text-xs mb-1">
-            <span>😴 {t('sleep')}</span>
+            <span className="flex items-center gap-1"><BedDouble size={14} />{t('sleep')}</span>
             <span className="text-soft">{num(bio.sleep)} h</span>
           </div>
           <input
