@@ -8,11 +8,15 @@ export type Task = {
   done: boolean;
 };
 
+export type Expense = { id: string; amount: number; category: string; note: string; date: string };
+
 export type AppData = {
   tasks: Task[];
   principle: string;
-  sessions: string[]; // ISO dates of completed focus sessions
-  logins: string[]; // ISO dates of app usage (day chain)
+  sessions: string[];
+  logins: string[];
+  budget: number;
+  expenses: Expense[];
 };
 
 const KEY = 'asr-data-v1';
@@ -20,13 +24,14 @@ const KEY = 'asr-data-v1';
 export const DAYS_EN = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 export const DAYS_AR = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
 
-const DEFAULT_DATA: AppData = { tasks: [], principle: '', sessions: [], logins: [] };
+const DEFAULT_DATA: AppData = { tasks: [], principle: '', sessions: [], logins: [], budget: 0, expenses: [] };
 
 export function loadData(): AppData {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return { ...DEFAULT_DATA };
-    return { ...DEFAULT_DATA, ...(JSON.parse(raw) as Partial<AppData>) };
+    const parsed = JSON.parse(raw) as Partial<AppData>;
+    return { ...DEFAULT_DATA, ...parsed, expenses: parsed.expenses || [] };
   } catch {
     return { ...DEFAULT_DATA };
   }

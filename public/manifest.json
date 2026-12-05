@@ -1,19 +1,17 @@
 {
-  "name": "AL-ASR AI",
-  "short_name": "AL-ASR AI",
-  "description": "Offline-first bilingual productivity, study & builder community.",
+  "name": "WEXAPEX",
+  "short_name": "WEXAPEX",
+  "description": "Offline-first bilingual social, study, life, finance and bio-health workspace.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "transparent",
-  "theme_color": "#0a0d12",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
   "lang": "en",
   "dir": "auto",
-  "icons": [
-    {
-      "src": "/logo.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
+  "icons": [{
+    "src": "/logo.png",
+    "sizes": "512x512",
+    "type": "image/png",
+    "purpose": "any"
+  }]
 }

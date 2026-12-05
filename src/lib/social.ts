@@ -25,46 +25,16 @@ export type SocialStore = {
 
 const KEY = 'asr-social-v1';
 
+const FOUNDER_ID = 'official-founder';
+
 const SEED_POSTS: Omit<SocialPost, 'id' | 'created_at' | 'inspires' | 'comments' | 'saves' | 'shares'>[] = [
   {
-    author_id: 'seed-1',
-    author_name: 'Yusuf',
-    content: 'Finished 3 deep-work sessions before noon. The trick: phone in another room, one task on paper. Build your hour, do not spend it.',
+    author_id: FOUNDER_ID,
+    author_name: 'WEXAPEX',
+    content: 'Welcome to WEXAPEX. Build your days with clarity, protect your health, and turn focused hours into a life you are proud of.',
     image_url: null,
     video_url: null,
     tag: 'discipline',
-  },
-  {
-    author_id: 'seed-2',
-    author_name: 'Mariam',
-    content: 'Shared my full week of study: 2 hours of past papers daily beats 6 hours of re-reading. Retrieval is everything. My plan is clonable — ask me.',
-    image_url: null,
-    video_url: 'https://www.youtube.com/watch?v=Z-zNHHpXoMM',
-    tag: 'study',
-  },
-  {
-    author_id: 'seed-3',
-    author_name: 'Omar',
-    content: 'Shipped my first React component after 20 days of coding daily at 6am. Small reps compound. Who is building with me this week?',
-    image_url: null,
-    video_url: null,
-    tag: 'coding',
-  },
-  {
-    author_id: 'seed-4',
-    author_name: 'Layla',
-    content: '20 minutes of morning movement doubled my focus sessions this week. Train the body, the mind follows.',
-    image_url: null,
-    video_url: null,
-    tag: 'sports',
-  },
-  {
-    author_id: 'seed-5',
-    author_name: 'Adam',
-    content: 'Wrote my one-page business plan in a single focus session: who I serve, the problem, the price. Constraints create clarity.',
-    image_url: null,
-    video_url: null,
-    tag: 'business',
   },
 ];
 
@@ -73,10 +43,11 @@ export function loadSocial(): SocialStore {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<SocialStore>;
-      return {
-        posts: (parsed.posts || []).map((p) => ({ ...p, comments: p.comments || [], saves: p.saves || [], shares: p.shares || 0 })),
-        follows: parsed.follows || [],
-      };
+      const posts = (parsed.posts || [])
+        .filter((p) => !p.author_id.startsWith('seed-'))
+        .map((p) => ({ ...p, comments: p.comments || [], saves: p.saves || [], shares: p.shares || 0 }));
+      if (!posts.some((p) => p.author_id === FOUNDER_ID)) posts.unshift({ ...SEED_POSTS[0], id: FOUNDER_ID, inspires: [], comments: [], saves: [], shares: 0, created_at: new Date().toISOString() });
+      return { posts, follows: [...new Set([FOUNDER_ID, ...(parsed.follows || [])])] };
     }
   } catch {
     /* fallthrough to seed */
@@ -92,7 +63,7 @@ export function loadSocial(): SocialStore {
       shares: 0,
       created_at: new Date(now - (i + 1) * 3600_000).toISOString(),
     })),
-    follows: [],
+    follows: [FOUNDER_ID],
   };
   saveSocial(store);
   return store;
